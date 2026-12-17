@@ -1,0 +1,191 @@
+:root {
+  --paper: #fff;
+  --ink: #182640;
+  --muted: #4b5870;
+  --link: #3c437f;
+  --lavender: #f0effb;
+  --rule: #e1e4eb;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.125rem/1.75 var(--serif);
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: .08em;
+  text-underline-offset: .2em;
+}
+
+a:hover { text-decoration-thickness: .14em; }
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 4px;
+}
+
+.wrap {
+  width: min(70rem, calc(100% - 3rem));
+  margin-inline: auto;
+}
+
+.skip-link, .skip {
+  position: absolute;
+  z-index: 2;
+  top: .75rem;
+  left: .75rem;
+  padding: .5rem 1rem;
+  background: var(--paper);
+  font: 600 1rem/1.5 var(--sans);
+}
+
+.skip-link:not(:focus), .skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.site-header, .site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  padding-block: 1.25rem;
+  font: .875rem/1.5 var(--sans);
+}
+
+.site-header { border-bottom: 1px solid var(--rule); }
+.site-header nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+
+.brand {
+  color: var(--ink);
+  font-weight: 750;
+}
+
+.article-header {
+  margin-block: clamp(1.5rem, 5vw, 3rem) clamp(2rem, 5vw, 4rem);
+  padding: clamp(1.25rem, 5vw, 3.5rem);
+  border-left: .3rem solid var(--link);
+  background: var(--lavender);
+}
+
+.article-header h1 {
+  max-width: 21ch;
+  margin: .35em 0;
+  font-size: clamp(2.15rem, 6vw, 4.35rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -.044em;
+}
+
+.byline, .article-header time {
+  color: var(--muted);
+  font: 600 .875rem/1.5 var(--sans);
+}
+
+.byline { margin-block: 0 .5rem; }
+
+.dek {
+  max-width: 59ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  line-height: 1.5;
+}
+
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13.75rem;
+  align-items: start;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.article-body {
+  width: 100%;
+  max-width: 65ch;
+  min-width: 0;
+}
+
+.article-body h2 {
+  margin: 1.65em 0 .6em;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.18;
+  letter-spacing: -.025em;
+  scroll-margin-top: 1rem;
+}
+
+.article-body h2:first-child { margin-top: 0; }
+.article-body p { margin: 0 0 1em; }
+
+.project-card {
+  position: sticky;
+  top: 1.25rem;
+  min-width: 0;
+  padding: 1rem 1.125rem;
+  border-block: 1px solid var(--rule);
+  font: .875rem/1.55 var(--sans);
+}
+
+.project-card h2, .project-card h3 { font-size: 1rem; }
+.project-card > :first-child { margin-top: 0; }
+.project-card > :last-child { margin-bottom: 0; }
+.project-card ul { padding-inline-start: 1.15rem; }
+.project-card li + li { margin-top: .4em; }
+
+.code-example { margin: 1.5rem 0; }
+
+.code-example pre {
+  max-width: 100%;
+  margin: 0 0 .5rem;
+  padding: 1.125rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  border-radius: .35rem;
+  background: var(--ink);
+  color: #f5f6ff;
+  font: .875rem/1.65 ui-monospace, monospace;
+  overflow-wrap: normal;
+}
+
+.code-example figcaption {
+  color: var(--muted);
+  font: .875rem/1.5 var(--sans);
+}
+
+.site-footer {
+  margin-top: 3rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+.site-footer p { margin: 0; }
+
+@media (max-width: 48rem) {
+  .wrap { width: min(70rem, calc(100% - 2rem)); }
+  .article-layout { grid-template-columns: minmax(0, 1fr); }
+  .project-card { position: static; }
+}
+
+@media print {
+  .site-header, .site-footer, .skip-link, .skip { display: none; }
+  .wrap { width: 100%; }
+  .article-header { padding: 0; border: 0; background: none; }
+  .article-layout { display: block; }
+  .article-body { max-width: none; }
+  .project-card { position: static; margin-top: 1.5rem; }
+  .code-example { break-inside: avoid; }
+  .code-example pre {
+    background: none;
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    white-space: pre-wrap;
+  }
+  h2 { break-after: avoid; }
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From bookstore references to a reading shelf | Open Library design journal</title>
+  <meta name="description" content="A case study on adapting two bookstore designs to an unofficial, lightweight Open Library discovery page.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="From bookstore references to a reading shelf">
+  <meta property="og:description" content="How two storefront references shaped a lightweight library discovery page.">
+  <meta property="og:url" content="https://umaralmukhtar.github.io/mulearn-openlibrary-design-journal/">
+  <link rel="canonical" href="https://umaralmukhtar.github.io/mulearn-openlibrary-design-journal/">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to article</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./">Design journal</a>
+    <nav aria-label="Site links">
+      <a href="https://umaralmukhtar.github.io/mulearn-openlibrary-redesign/">Open the redesign</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <article>
+      <header class="article-header">
+        <p class="byline">Umar Al Mukhtar Ibrahimkutty · With Codex assistance</p>
+        <time datetime="2026-12-17">17 December 2026</time>
+        <h1>From bookstore references to a reading shelf</h1>
+        <p class="dek">Two storefront designs helped shape a small Open Library concept. The challenge was to keep their visual cues while giving readers a clear path from browsing to finding a book.</p>
+      </header>
+      <div class="article-layout">
+        <div class="article-body">
+          <h2 id="direction">Give the homepage one job</h2>
+          <p>Open Library already serves as a destination for finding books and editions. This unofficial redesign focuses on the moment before someone opens the full catalog. A visitor can browse twelve classics, narrow the list by title, author or genre, and save a few titles to revisit. Each book’s details include a link that searches the original catalog for its title and author. The short collection gives the homepage a recognizable set of books and makes the search, filter and shelf states easy to inspect. <a href="https://openlibrary.org/">Original Open Library</a></p>
+          <p>Umar directed the redesign to work without downloads and selected two Dribbble references for the December 16 refresh. Sohail Ahmed’s design supplied the pale blue feature area, upright book covers and horizontal genre shelf. Uswa Bajwa’s design supplied the emphasis on a featured book and the compact rows of portrait covers. Those cues gave the page two distinct reading speeds. The hero gives Frankenstein and The Time Machine room for original illustrations. Below it, the compact cards make it easier to scan the collection and compare titles. <a href="https://dribbble.com/shots/24038703-Books-Selling-Website">Sohail Ahmed’s reference</a> · <a href="https://dribbble.com/shots/24396359-Book-Selling-Website-Homepage">Uswa Bajwa’s reference</a></p>
+          <p>Bookstore pages organize their controls around a purchase. For this project, the relevant actions were opening details and saving a title to a reading shelf. The page leaves accounts, borrowing and availability to Open Library itself. The shelf stores IDs in the current browser and has no account or cross-device sync. The artwork uses CSS and inline SVG, and the page uses system fonts. Building and checking the refresh required no asset downloads or package installs.</p>
+
+          <h2 id="interaction">Let readers narrow the collection</h2>
+          <p>A reader can start with an author’s name, then choose a genre without losing the search. Typing <code>Wells</code> and selecting Science fiction returned two books in the browser check. The search also handles accents, so <code>bronte</code> finds Jane Eyre even though Charlotte Brontë’s name includes a diacritic. The catalog updates the result count as filters change. The genre buttons use labels such as Science fiction and Gothic, with their decorative icons excluded from the accessible names.</p>
+          <p>Opening a book shows its title, author, genres, summary, catalog link and save control in a native dialog. The keyboard check opened The Time Machine, pressed Escape and confirmed that focus returned to the original trigger. The shelf check saved Jane Eyre, reloaded the page and confirmed that the book remained saved. Removing it brought up the empty shelf, where Discover books returned the reader to all twelve titles.</p>
+
+          <h2 id="layout">Check how the layout behaves</h2>
+          <p>The wide catalog uses six columns and steps down as space decreases. At the tested 390-pixel browser viewport, two cards fit side by side without horizontal overflow. The responsive rule below switches the catalog to two columns at 670 pixels and below. A later rule uses one column at 330 pixels and below. Each track has a zero minimum, giving the cards room to shrink within the grid.</p>
+          <figure class="code-example">
+            <pre><code>@media (max-width: 670px) {
+  .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}</code></pre>
+            <figcaption>Responsive grid excerpt. The media query contains other layout rules omitted here. <a href="https://github.com/UmarAlMukhtar/mulearn-openlibrary-redesign/blob/6b2f6e2ad7af9848342d9b78a8fb9238353014a2/styles.css#L478-L497">View the published CSS</a></figcaption>
+          </figure>
+          <p>The long Frankenstein title made a useful second check. At both viewport widths, the details panel displayed the complete title and left the catalog and save controls available. The mobile check used a simulated viewport in Brave. Four Node tests covered search normalization, combined filters, malformed saved data and catalog link encoding. After deployment, six public runtime files matched the local file hashes. Together those checks cover the core paths through the twelve-book concept. <a href="https://github.com/UmarAlMukhtar/mulearn-openlibrary-redesign/blob/6b2f6e2ad7af9848342d9b78a8fb9238353014a2/VERIFICATION.md">Read the verification notes</a></p>
+        </div>
+        <aside class="project-card" aria-labelledby="project-title">
+          <h2 id="project-title">The project</h2>
+          <nav aria-label="Project links">
+            <ul>
+              <li><a href="https://umaralmukhtar.github.io/mulearn-openlibrary-redesign/">Live redesign</a></li>
+              <li><a href="https://github.com/UmarAlMukhtar/mulearn-openlibrary-redesign">Source repository</a></li>
+            </ul>
+          </nav>
+          <p>Umar supplied the project direction and design references. Codex assisted with research, implementation, verification and drafting this case study.</p>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer wrap">
+    <p>Published for μLearn’s Tell the World challenge.</p>
+  </footer>
+</body>
+</html>
